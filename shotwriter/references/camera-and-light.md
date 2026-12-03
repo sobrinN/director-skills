@@ -55,7 +55,7 @@ Think in mm while planning, write **FOV in degrees** in the prompt. Degrees desc
 
 ## Camera placement and movement
 
-- State height, distance, and the **operator axis**; place the camera on the shadow side of the subject when light is directional. If `anamorphic` already supplies a static camera anchor, start from that anchor and add movement here.
+- State height, distance, and the **operator axis** in `SHOT n:`; place the camera on the shadow side of the subject when light is directional. If `anamorphic` already supplies a static camera anchor, start from that anchor and add movement here.
 - **One camera instruction per shot.** Stacked moves produce jitter or a muddled blend; sequence them across stages instead.
 - **Motivate every move**: the camera pushes because the character realizes, tracks because the car moves, lags half a beat because the operator is human.
 - Say what the camera **is**: handheld with 1–2 cm tremor, locked-off tripod, gimbal glide, phone on a rock that wobbles then locks, drone catching lens droplets.
@@ -88,18 +88,18 @@ For extreme FOV (`8°`, `107°`) multishots, use all four mechanisms; with fewer
 
 ## Light, color and atmosphere
 
-- **Light is the priority block.** State source, direction, exposure, and key/fill relationship for this scene; keep one source's rhythm across cuts.
+- **Light belongs in `VISUAL LOOK:`** (with shot-specific light/shadow interactions inside `SHOT n:`). State source, direction, exposure, and key/fill relationship for this scene; keep one source's rhythm across cuts.
+- **Skin & film grain discipline in `VISUAL LOOK:`**: Keep film grain subtle and confined to shadows/midtones (`fine shadow grain`)—never copy `fidicast`'s still-sheet `"unretouched skin texture"` phrasing into `VISUAL LOOK:`. Paired with grain and directional Kelvin contrast, `"unretouched skin texture"` over-etches pores and creases, aging characters beyond their reference; use `"clean natural skin"` or `"smooth healthy skin"` in `CHARACTERS:` (reserving weathered texture strictly for deliberately older characters), and keep close-up fill soft at eye level when dusk or night lighting runs contrasty.
 - **White balance in Kelvin**, set to the mood and fixed within a scene: `3200K` (tungsten warmth), `4000K` (mixed), `5600K` (daylight), `8500K` (cold shade).
-- **Color = material + light beam + compositional role**:
+- **Color = material + light beam + compositional role** in `VISUAL LOOK:` (and material references in `ENVIRONMENT:` / `CHARACTERS:`):
   - ❌ "the woman wears red, the man wears blue"
   - ✅ "crimson silk scarf catching the cold tungsten spill from the corridor"
-- **Naturalistic looks** fold color into `LOCATION MAP` and `LIGHTING`; only strong grades get a `COLOR GRADE` layer.
-- **Atmosphere as numbers**: `fog density 40%, haze visible at 15 meters`; rise in steps across shots (`20% → 40% → 60%`).
-- **Background in layers**: foreground / midground / background, each stated.
+- **Atmosphere as numbers** in `ENVIRONMENT:`: `fog density 40%, haze visible at 15 meters`; rise in steps across shots (`20% → 40% → 60%`).
+- **Background in layers** in `ENVIRONMENT:`: foreground / midground / background, each stated.
 
 ## Physics language
 
-- Mass, inertia, contact shadows, fluids, particles go in `PHYSICS`.
+- Physical action interaction (dust kicking up, rain dripping, heavy tray sagging forearms) lives inside `SHOT n:`; persistent mass, inertia, contact shadow, and anti-impact guardrails live in `LOCKS:`.
 - **Cracks and breaks without an impact point (anti-impact lock):** `"crowd PRESSES, not strikes"`; `"fracture originates from edge stress, not center impact"`; `"no impact point, pressure-based crack"`; sequence timing edge-to-center, not radial from a point.
 - **Mechanisms**: spell out the movement (`"flips the hinged cap open with his thumb, the cap stays attached"`), not `"opens the tube"`.
-- **Mixed time-speed** (real-time + slow-mo): hard cuts only between speed modes; each shot is one speed start to finish.
+- **Mixed time-speed** (real-time + slow-mo): hard cuts only between speed modes; each `SHOT n:` is one speed start to finish.
